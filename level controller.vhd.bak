@@ -1,0 +1,56 @@
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+use IEEE.NUMERIC_STD.ALL;
+
+entity level_controller is
+    Port (
+        is_level  : out std_logic;
+        is_points : out std_logic;
+    );
+end level_controller;
+
+architecture Behavioral of level_controller is
+
+    -- Function to convert string to std_logic_vector
+    function to_slv(str: string) return std_logic_vector is
+        variable result: std_logic_vector(str'length - 1 downto 0);
+    begin
+        for i in str'range loop
+            if str(i) = '1' then
+                result(i - str'low) := '1';
+            else
+                result(i - str'low) := '0';
+            end if;
+        end loop;
+        return result;
+    end function;
+
+    -- Level layout: 32 rows × 32 columns
+    type level_array is array(0 to 31) of std_logic_vector(31 downto 0);
+    constant level : level_array := (
+        -- LEVEL STUFF
+    );
+
+    constant points : level_array := (
+        -- POINTS STUFF
+    );
+
+begin
+
+    process(tile_x, tile_y)
+    begin
+        if level(tile_y)(tile_x) = '1'
+            is_level <= '1'
+        else
+            is_level <= '0'
+        endif
+        
+        if points(tile_y)(tile_x) = '1'
+            is_points <= '1'
+        else
+            is_points <= '0'
+        endif
+        
+    end process;
+
+end Behavioral;

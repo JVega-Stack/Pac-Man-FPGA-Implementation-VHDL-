@@ -1,0 +1,233 @@
+------------------------------------------------------------
+Timing Analyzer Summary
+------------------------------------------------------------
+
+Type  : Slow 1200mV 85C Model Setup 'pacman_top:inst|vga_controller:vga_inst|h_count[7]'
+Slack : -46.624
+TNS   : -660.090
+
+Type  : Slow 1200mV 85C Model Setup 'master_reset'
+Slack : -44.763
+TNS   : -552.979
+
+Type  : Slow 1200mV 85C Model Setup 'pacman_top:inst|clock_divider:clkdiv_inst|game_clk'
+Slack : -12.077
+TNS   : -170.375
+
+Type  : Slow 1200mV 85C Model Setup 'pacman_top:inst|clock_divider:clkdiv_inst|pixel_clk'
+Slack : -4.924
+TNS   : -106.147
+
+Type  : Slow 1200mV 85C Model Setup 'clk'
+Slack : -0.810
+TNS   : -0.810
+
+Type  : Slow 1200mV 85C Model Hold 'pacman_top:inst|clock_divider:clkdiv_inst|pixel_clk'
+Slack : 0.629
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Hold 'clk'
+Slack : 0.638
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Hold 'pacman_top:inst|vga_controller:vga_inst|h_count[7]'
+Slack : 0.647
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Hold 'pacman_top:inst|clock_divider:clkdiv_inst|game_clk'
+Slack : 0.716
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Hold 'master_reset'
+Slack : 2.527
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Recovery 'pacman_top:inst|clock_divider:clkdiv_inst|game_clk'
+Slack : -5.038
+TNS   : -91.668
+
+Type  : Slow 1200mV 85C Model Recovery 'pacman_top:inst|clock_divider:clkdiv_inst|pixel_clk'
+Slack : -2.480
+TNS   : -62.399
+
+Type  : Slow 1200mV 85C Model Removal 'pacman_top:inst|clock_divider:clkdiv_inst|pixel_clk'
+Slack : 1.815
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Removal 'pacman_top:inst|clock_divider:clkdiv_inst|game_clk'
+Slack : 3.313
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Minimum Pulse Width 'pacman_top:inst|vga_controller:vga_inst|h_count[7]'
+Slack : -22.163
+TNS   : -18737.631
+
+Type  : Slow 1200mV 85C Model Minimum Pulse Width 'clk'
+Slack : -3.000
+TNS   : -4.403
+
+Type  : Slow 1200mV 85C Model Minimum Pulse Width 'master_reset'
+Slack : -3.000
+TNS   : -3.000
+
+Type  : Slow 1200mV 85C Model Minimum Pulse Width 'pacman_top:inst|clock_divider:clkdiv_inst|pixel_clk'
+Slack : -1.403
+TNS   : -65.941
+
+Type  : Slow 1200mV 85C Model Minimum Pulse Width 'pacman_top:inst|clock_divider:clkdiv_inst|game_clk'
+Slack : -1.403
+TNS   : -28.060
+
+Type  : Slow 1200mV 0C Model Setup 'pacman_top:inst|vga_controller:vga_inst|h_count[7]'
+Slack : -43.348
+TNS   : -610.022
+
+Type  : Slow 1200mV 0C Model Setup 'master_reset'
+Slack : -41.531
+TNS   : -514.074
+
+Type  : Slow 1200mV 0C Model Setup 'pacman_top:inst|clock_divider:clkdiv_inst|game_clk'
+Slack : -10.986
+TNS   : -154.747
+
+Type  : Slow 1200mV 0C Model Setup 'pacman_top:inst|clock_divider:clkdiv_inst|pixel_clk'
+Slack : -4.527
+TNS   : -93.476
+
+Type  : Slow 1200mV 0C Model Setup 'clk'
+Slack : -0.596
+TNS   : -0.596
+
+Type  : Slow 1200mV 0C Model Hold 'pacman_top:inst|vga_controller:vga_inst|h_count[7]'
+Slack : 0.284
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Hold 'clk'
+Slack : 0.473
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Hold 'pacman_top:inst|clock_divider:clkdiv_inst|pixel_clk'
+Slack : 0.538
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Hold 'pacman_top:inst|clock_divider:clkdiv_inst|game_clk'
+Slack : 0.664
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Hold 'master_reset'
+Slack : 2.296
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Recovery 'pacman_top:inst|clock_divider:clkdiv_inst|game_clk'
+Slack : -4.489
+TNS   : -81.562
+
+Type  : Slow 1200mV 0C Model Recovery 'pacman_top:inst|clock_divider:clkdiv_inst|pixel_clk'
+Slack : -2.190
+TNS   : -54.851
+
+Type  : Slow 1200mV 0C Model Removal 'pacman_top:inst|clock_divider:clkdiv_inst|pixel_clk'
+Slack : 1.796
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Removal 'pacman_top:inst|clock_divider:clkdiv_inst|game_clk'
+Slack : 3.098
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Minimum Pulse Width 'pacman_top:inst|vga_controller:vga_inst|h_count[7]'
+Slack : -20.192
+TNS   : -16873.297
+
+Type  : Slow 1200mV 0C Model Minimum Pulse Width 'clk'
+Slack : -3.000
+TNS   : -4.403
+
+Type  : Slow 1200mV 0C Model Minimum Pulse Width 'master_reset'
+Slack : -3.000
+TNS   : -3.000
+
+Type  : Slow 1200mV 0C Model Minimum Pulse Width 'pacman_top:inst|clock_divider:clkdiv_inst|pixel_clk'
+Slack : -1.403
+TNS   : -65.941
+
+Type  : Slow 1200mV 0C Model Minimum Pulse Width 'pacman_top:inst|clock_divider:clkdiv_inst|game_clk'
+Slack : -1.403
+TNS   : -28.060
+
+Type  : Fast 1200mV 0C Model Setup 'pacman_top:inst|vga_controller:vga_inst|h_count[7]'
+Slack : -20.188
+TNS   : -275.565
+
+Type  : Fast 1200mV 0C Model Setup 'master_reset'
+Slack : -19.526
+TNS   : -237.248
+
+Type  : Fast 1200mV 0C Model Setup 'pacman_top:inst|clock_divider:clkdiv_inst|game_clk'
+Slack : -5.520
+TNS   : -79.305
+
+Type  : Fast 1200mV 0C Model Setup 'pacman_top:inst|clock_divider:clkdiv_inst|pixel_clk'
+Slack : -1.662
+TNS   : -20.537
+
+Type  : Fast 1200mV 0C Model Setup 'clk'
+Slack : -0.292
+TNS   : -0.292
+
+Type  : Fast 1200mV 0C Model Hold 'pacman_top:inst|clock_divider:clkdiv_inst|pixel_clk'
+Slack : 0.248
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Hold 'pacman_top:inst|clock_divider:clkdiv_inst|game_clk'
+Slack : 0.280
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Hold 'clk'
+Slack : 0.494
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Hold 'pacman_top:inst|vga_controller:vga_inst|h_count[7]'
+Slack : 0.507
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Hold 'master_reset'
+Slack : 0.833
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Recovery 'pacman_top:inst|clock_divider:clkdiv_inst|game_clk'
+Slack : -2.406
+TNS   : -43.185
+
+Type  : Fast 1200mV 0C Model Recovery 'pacman_top:inst|clock_divider:clkdiv_inst|pixel_clk'
+Slack : -1.242
+TNS   : -30.761
+
+Type  : Fast 1200mV 0C Model Removal 'pacman_top:inst|clock_divider:clkdiv_inst|pixel_clk'
+Slack : 0.507
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Removal 'pacman_top:inst|clock_divider:clkdiv_inst|game_clk'
+Slack : 1.341
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Minimum Pulse Width 'pacman_top:inst|vga_controller:vga_inst|h_count[7]'
+Slack : -8.807
+TNS   : -6931.846
+
+Type  : Fast 1200mV 0C Model Minimum Pulse Width 'master_reset'
+Slack : -3.000
+TNS   : -8.254
+
+Type  : Fast 1200mV 0C Model Minimum Pulse Width 'clk'
+Slack : -3.000
+TNS   : -4.373
+
+Type  : Fast 1200mV 0C Model Minimum Pulse Width 'pacman_top:inst|clock_divider:clkdiv_inst|pixel_clk'
+Slack : -1.000
+TNS   : -47.000
+
+Type  : Fast 1200mV 0C Model Minimum Pulse Width 'pacman_top:inst|clock_divider:clkdiv_inst|game_clk'
+Slack : -1.000
+TNS   : -20.000
+
+------------------------------------------------------------

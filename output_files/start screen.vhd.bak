@@ -1,0 +1,69 @@
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+use IEEE.NUMERIC_STD.ALL;
+
+entity start_screen is
+    Port (
+		tile_x    : in integer range 0 to 31;
+		tile_y    : in integer range 0 to 31;
+		eat_point : in std_logic;
+        is_wall   : out std_logic_vector(4 downto 0);
+        is_point  : out std_logic
+    );
+end start_screen;
+
+architecture Behavioral of start_screen is
+
+    -- Function to convert string to std_logic_vector
+    function to_slv(str: string) return std_logic_vector is
+        variable result: std_logic_vector(str'length - 1 downto 0);
+    begin
+        for i in str'range loop
+            if str(i) = '1' then
+                result(i - str'low) := '1';
+            else
+                result(i - str'low) := '0';
+            end if;
+        end loop;
+        return result;
+    end function;
+
+    -- Level layout: 32 rows × 32 columns
+    type level_array is array(0 to 31) of std_logic_vector(31 downto 0);
+    constant level : level_array := (
+        0  => to_slv("00000000000000000000000000000000"),
+        1  => to_slv("00111111111111111111111111111100"),
+        2  => to_slv("00100000000000011000000000000100"),
+        3  => to_slv("00101111011111011011111011110100"),
+        4  => to_slv("00101001010001011010001010010100"),
+        5  => to_slv("00101111011111011011111011110100"),
+        6  => to_slv("00100000000000000000000000000100"),
+        7  => to_slv("00101111011011111111011011110100"),
+        8  => to_slv("00101111011011111111011011110100"),
+        9  => to_slv("00100000011000011000011000000100"),
+        10 => to_slv("00111111011111011011111011111100"),
+        11 => to_slv("00000001011111011011111010000100"),
+        12 => to_slv("00000001011000000000011010000100"),
+        13 => to_slv("00000001011011100111011010000100"),
+        14 => to_slv("00111111011010000001011011111100"),
+        15 => to_slv("00000000000010000001000000000000"),
+        16 => to_slv("00111111011010000001011011111100"),
+        17 => to_slv("00000001011011111111011010000000"),
+        18 => to_slv("00000001011000000000011010000000"),
+        19 => to_slv("00000001011011111111011010000000"),
+        20 => to_slv("00111111011011111111011011111100"),
+        21 => to_slv("00100000000000011000000000000100"),
+        22 => to_slv("00101111011111011011111011110100"),
+        23 => to_slv("00101111011111011011111011110100"),
+        24 => to_slv("00100011000000000000000011000100"),
+        25 => to_slv("00111011011011111111011011011100"),
+        26 => to_slv("00111011011011111111011011011100"),
+        27 => to_slv("00100000011000011000011000000100"),
+        28 => to_slv("00101111111111011011111111110100"),
+        29 => to_slv("00101111111111011011111111110100"),
+        30 => to_slv("00100000000000000000000000000100"),
+        31 => to_slv("00111111111111111111111111111100")
+    );
+	 
+	 end behavior;
+	 

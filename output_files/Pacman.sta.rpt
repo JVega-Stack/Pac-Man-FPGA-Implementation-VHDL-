@@ -1,0 +1,1178 @@
+Timing Analyzer report for Pacman
+Wed Apr 23 23:46:19 2025
+Quartus Prime Version 18.1.0 Build 625 09/12/2018 SJ Lite Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Timing Analyzer Summary
+  3. Parallel Compilation
+  4. Clocks
+  5. Slow 1200mV 85C Model Fmax Summary
+  6. Slow 1200mV 85C Model Setup Summary
+  7. Slow 1200mV 85C Model Hold Summary
+  8. Slow 1200mV 85C Model Recovery Summary
+  9. Slow 1200mV 85C Model Removal Summary
+ 10. Slow 1200mV 85C Model Minimum Pulse Width Summary
+ 11. Slow 1200mV 85C Model Metastability Summary
+ 12. Slow 1200mV 0C Model Fmax Summary
+ 13. Slow 1200mV 0C Model Setup Summary
+ 14. Slow 1200mV 0C Model Hold Summary
+ 15. Slow 1200mV 0C Model Recovery Summary
+ 16. Slow 1200mV 0C Model Removal Summary
+ 17. Slow 1200mV 0C Model Minimum Pulse Width Summary
+ 18. Slow 1200mV 0C Model Metastability Summary
+ 19. Fast 1200mV 0C Model Setup Summary
+ 20. Fast 1200mV 0C Model Hold Summary
+ 21. Fast 1200mV 0C Model Recovery Summary
+ 22. Fast 1200mV 0C Model Removal Summary
+ 23. Fast 1200mV 0C Model Minimum Pulse Width Summary
+ 24. Fast 1200mV 0C Model Metastability Summary
+ 25. Multicorner Timing Analysis Summary
+ 26. Board Trace Model Assignments
+ 27. Input Transition Times
+ 28. Signal Integrity Metrics (Slow 1200mv 0c Model)
+ 29. Signal Integrity Metrics (Slow 1200mv 85c Model)
+ 30. Signal Integrity Metrics (Fast 1200mv 0c Model)
+ 31. Setup Transfers
+ 32. Hold Transfers
+ 33. Recovery Transfers
+ 34. Removal Transfers
+ 35. Report TCCS
+ 36. Report RSKM
+ 37. Unconstrained Paths Summary
+ 38. Clock Status Summary
+ 39. Unconstrained Input Ports
+ 40. Unconstrained Output Ports
+ 41. Unconstrained Input Ports
+ 42. Unconstrained Output Ports
+ 43. Timing Analyzer Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 2018  Intel Corporation. All rights reserved.
+Your use of Intel Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Intel Program License 
+Subscription Agreement, the Intel Quartus Prime License Agreement,
+the Intel FPGA IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Intel and sold by Intel or its authorized distributors.  Please
+refer to the applicable agreement for further details.
+
+
+
++-----------------------------------------------------------------------------+
+; Timing Analyzer Summary                                                     ;
++-----------------------+-----------------------------------------------------+
+; Quartus Prime Version ; Version 18.1.0 Build 625 09/12/2018 SJ Lite Edition ;
+; Timing Analyzer       ; Legacy Timing Analyzer                              ;
+; Revision Name         ; Pacman                                              ;
+; Device Family         ; MAX 10                                              ;
+; Device Name           ; 10M50DAF484C7G                                      ;
+; Timing Models         ; Final                                               ;
+; Delay Model           ; Combined                                            ;
+; Rise/Fall Delays      ; Enabled                                             ;
++-----------------------+-----------------------------------------------------+
+
+
++------------------------------------------+
+; Parallel Compilation                     ;
++----------------------------+-------------+
+; Processors                 ; Number      ;
++----------------------------+-------------+
+; Number detected on machine ; 8           ;
+; Maximum allowed            ; 4           ;
+;                            ;             ;
+; Average used               ; 1.57        ;
+; Maximum used               ; 4           ;
+;                            ;             ;
+; Usage by Processor         ; % Time Used ;
+;     Processor 1            ; 100.0%      ;
+;     Processor 2            ;  19.1%      ;
+;     Processor 3            ;  18.9%      ;
+;     Processor 4            ;  18.8%      ;
++----------------------------+-------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Clocks                                                                                                                                                                                                                                                                   ;
++-----------------------------------------------------+------+--------+------------+-------+-------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+---------------------------------------------------------+
+; Clock Name                                          ; Type ; Period ; Frequency  ; Rise  ; Fall  ; Duty Cycle ; Divide by ; Multiply by ; Phase ; Offset ; Edge List ; Edge Shift ; Inverted ; Master ; Source ; Targets                                                 ;
++-----------------------------------------------------+------+--------+------------+-------+-------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+---------------------------------------------------------+
+; clk                                                 ; Base ; 1.000  ; 1000.0 MHz ; 0.000 ; 0.500 ;            ;           ;             ;       ;        ;           ;            ;          ;        ;        ; { clk }                                                 ;
+; master_reset                                        ; Base ; 1.000  ; 1000.0 MHz ; 0.000 ; 0.500 ;            ;           ;             ;       ;        ;           ;            ;          ;        ;        ; { master_reset }                                        ;
+; pacman_top:inst|clock_divider:clkdiv_inst|game_clk  ; Base ; 1.000  ; 1000.0 MHz ; 0.000 ; 0.500 ;            ;           ;             ;       ;        ;           ;            ;          ;        ;        ; { pacman_top:inst|clock_divider:clkdiv_inst|game_clk }  ;
+; pacman_top:inst|clock_divider:clkdiv_inst|pixel_clk ; Base ; 1.000  ; 1000.0 MHz ; 0.000 ; 0.500 ;            ;           ;             ;       ;        ;           ;            ;          ;        ;        ; { pacman_top:inst|clock_divider:clkdiv_inst|pixel_clk } ;
+; pacman_top:inst|vga_controller:vga_inst|h_count[7]  ; Base ; 1.000  ; 1000.0 MHz ; 0.000 ; 0.500 ;            ;           ;             ;       ;        ;           ;            ;          ;        ;        ; { pacman_top:inst|vga_controller:vga_inst|h_count[7] }  ;
++-----------------------------------------------------+------+--------+------------+-------+-------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+---------------------------------------------------------+
+
+
++-------------------------------------------------------------------------------------------+
+; Slow 1200mV 85C Model Fmax Summary                                                        ;
++------------+-----------------+-----------------------------------------------------+------+
+; Fmax       ; Restricted Fmax ; Clock Name                                          ; Note ;
++------------+-----------------+-----------------------------------------------------+------+
+; 10.96 MHz  ; 10.96 MHz       ; pacman_top:inst|vga_controller:vga_inst|h_count[7]  ;      ;
+; 103.04 MHz ; 103.04 MHz      ; pacman_top:inst|clock_divider:clkdiv_inst|game_clk  ;      ;
+; 168.8 MHz  ; 168.8 MHz       ; pacman_top:inst|clock_divider:clkdiv_inst|pixel_clk ;      ;
++------------+-----------------+-----------------------------------------------------+------+
+This panel reports FMAX for every clock in the design, regardless of the user-specified clock periods.  FMAX is only computed for paths where the source and destination registers or ports are driven by the same clock.  Paths of different clocks, including generated clocks, are ignored.  For paths between a clock and its inversion, FMAX is computed as if the rising and falling edges are scaled along with FMAX, such that the duty cycle (in terms of a percentage) is maintained. Altera recommends that you always use clock constraints and other slack reports for sign-off analysis.
+
+
++-------------------------------------------------------------------------------+
+; Slow 1200mV 85C Model Setup Summary                                           ;
++-----------------------------------------------------+---------+---------------+
+; Clock                                               ; Slack   ; End Point TNS ;
++-----------------------------------------------------+---------+---------------+
+; pacman_top:inst|vga_controller:vga_inst|h_count[7]  ; -46.624 ; -660.090      ;
+; master_reset                                        ; -44.763 ; -552.979      ;
+; pacman_top:inst|clock_divider:clkdiv_inst|game_clk  ; -12.077 ; -170.375      ;
+; pacman_top:inst|clock_divider:clkdiv_inst|pixel_clk ; -4.924  ; -106.147      ;
+; clk                                                 ; -0.810  ; -0.810        ;
++-----------------------------------------------------+---------+---------------+
+
+
++-----------------------------------------------------------------------------+
+; Slow 1200mV 85C Model Hold Summary                                          ;
++-----------------------------------------------------+-------+---------------+
+; Clock                                               ; Slack ; End Point TNS ;
++-----------------------------------------------------+-------+---------------+
+; pacman_top:inst|clock_divider:clkdiv_inst|pixel_clk ; 0.629 ; 0.000         ;
+; clk                                                 ; 0.638 ; 0.000         ;
+; pacman_top:inst|vga_controller:vga_inst|h_count[7]  ; 0.647 ; 0.000         ;
+; pacman_top:inst|clock_divider:clkdiv_inst|game_clk  ; 0.716 ; 0.000         ;
+; master_reset                                        ; 2.527 ; 0.000         ;
++-----------------------------------------------------+-------+---------------+
+
+
++------------------------------------------------------------------------------+
+; Slow 1200mV 85C Model Recovery Summary                                       ;
++-----------------------------------------------------+--------+---------------+
+; Clock                                               ; Slack  ; End Point TNS ;
++-----------------------------------------------------+--------+---------------+
+; pacman_top:inst|clock_divider:clkdiv_inst|game_clk  ; -5.038 ; -91.668       ;
+; pacman_top:inst|clock_divider:clkdiv_inst|pixel_clk ; -2.480 ; -62.399       ;
++-----------------------------------------------------+--------+---------------+
+
+
++-----------------------------------------------------------------------------+
+; Slow 1200mV 85C Model Removal Summary                                       ;
++-----------------------------------------------------+-------+---------------+
+; Clock                                               ; Slack ; End Point TNS ;
++-----------------------------------------------------+-------+---------------+
+; pacman_top:inst|clock_divider:clkdiv_inst|pixel_clk ; 1.815 ; 0.000         ;
+; pacman_top:inst|clock_divider:clkdiv_inst|game_clk  ; 3.313 ; 0.000         ;
++-----------------------------------------------------+-------+---------------+
+
+
++-------------------------------------------------------------------------------+
+; Slow 1200mV 85C Model Minimum Pulse Width Summary                             ;
++-----------------------------------------------------+---------+---------------+
+; Clock                                               ; Slack   ; End Point TNS ;
++-----------------------------------------------------+---------+---------------+
+; pacman_top:inst|vga_controller:vga_inst|h_count[7]  ; -22.163 ; -18737.631    ;
+; clk                                                 ; -3.000  ; -4.403        ;
+; master_reset                                        ; -3.000  ; -3.000        ;
+; pacman_top:inst|clock_divider:clkdiv_inst|pixel_clk ; -1.403  ; -65.941       ;
+; pacman_top:inst|clock_divider:clkdiv_inst|game_clk  ; -1.403  ; -28.060       ;
++-----------------------------------------------------+---------+---------------+
+
+
+-----------------------------------------------
+; Slow 1200mV 85C Model Metastability Summary ;
+-----------------------------------------------
+No synchronizer chains to report.
+
+
++-------------------------------------------------------------------------------------------+
+; Slow 1200mV 0C Model Fmax Summary                                                         ;
++------------+-----------------+-----------------------------------------------------+------+
+; Fmax       ; Restricted Fmax ; Clock Name                                          ; Note ;
++------------+-----------------+-----------------------------------------------------+------+
+; 11.76 MHz  ; 11.76 MHz       ; pacman_top:inst|vga_controller:vga_inst|h_count[7]  ;      ;
+; 111.76 MHz ; 111.76 MHz      ; pacman_top:inst|clock_divider:clkdiv_inst|game_clk  ;      ;
+; 180.93 MHz ; 180.93 MHz      ; pacman_top:inst|clock_divider:clkdiv_inst|pixel_clk ;      ;
++------------+-----------------+-----------------------------------------------------+------+
+This panel reports FMAX for every clock in the design, regardless of the user-specified clock periods.  FMAX is only computed for paths where the source and destination registers or ports are driven by the same clock.  Paths of different clocks, including generated clocks, are ignored.  For paths between a clock and its inversion, FMAX is computed as if the rising and falling edges are scaled along with FMAX, such that the duty cycle (in terms of a percentage) is maintained. Altera recommends that you always use clock constraints and other slack reports for sign-off analysis.
+
+
++-------------------------------------------------------------------------------+
+; Slow 1200mV 0C Model Setup Summary                                            ;
++-----------------------------------------------------+---------+---------------+
+; Clock                                               ; Slack   ; End Point TNS ;
++-----------------------------------------------------+---------+---------------+
+; pacman_top:inst|vga_controller:vga_inst|h_count[7]  ; -43.348 ; -610.022      ;
+; master_reset                                        ; -41.531 ; -514.074      ;
+; pacman_top:inst|clock_divider:clkdiv_inst|game_clk  ; -10.986 ; -154.747      ;
+; pacman_top:inst|clock_divider:clkdiv_inst|pixel_clk ; -4.527  ; -93.476       ;
+; clk                                                 ; -0.596  ; -0.596        ;
++-----------------------------------------------------+---------+---------------+
+
+
++-----------------------------------------------------------------------------+
+; Slow 1200mV 0C Model Hold Summary                                           ;
++-----------------------------------------------------+-------+---------------+
+; Clock                                               ; Slack ; End Point TNS ;
++-----------------------------------------------------+-------+---------------+
+; pacman_top:inst|vga_controller:vga_inst|h_count[7]  ; 0.284 ; 0.000         ;
+; clk                                                 ; 0.473 ; 0.000         ;
+; pacman_top:inst|clock_divider:clkdiv_inst|pixel_clk ; 0.538 ; 0.000         ;
+; pacman_top:inst|clock_divider:clkdiv_inst|game_clk  ; 0.664 ; 0.000         ;
+; master_reset                                        ; 2.296 ; 0.000         ;
++-----------------------------------------------------+-------+---------------+
+
+
++------------------------------------------------------------------------------+
+; Slow 1200mV 0C Model Recovery Summary                                        ;
++-----------------------------------------------------+--------+---------------+
+; Clock                                               ; Slack  ; End Point TNS ;
++-----------------------------------------------------+--------+---------------+
+; pacman_top:inst|clock_divider:clkdiv_inst|game_clk  ; -4.489 ; -81.562       ;
+; pacman_top:inst|clock_divider:clkdiv_inst|pixel_clk ; -2.190 ; -54.851       ;
++-----------------------------------------------------+--------+---------------+
+
+
++-----------------------------------------------------------------------------+
+; Slow 1200mV 0C Model Removal Summary                                        ;
++-----------------------------------------------------+-------+---------------+
+; Clock                                               ; Slack ; End Point TNS ;
++-----------------------------------------------------+-------+---------------+
+; pacman_top:inst|clock_divider:clkdiv_inst|pixel_clk ; 1.796 ; 0.000         ;
+; pacman_top:inst|clock_divider:clkdiv_inst|game_clk  ; 3.098 ; 0.000         ;
++-----------------------------------------------------+-------+---------------+
+
+
++-------------------------------------------------------------------------------+
+; Slow 1200mV 0C Model Minimum Pulse Width Summary                              ;
++-----------------------------------------------------+---------+---------------+
+; Clock                                               ; Slack   ; End Point TNS ;
++-----------------------------------------------------+---------+---------------+
+; pacman_top:inst|vga_controller:vga_inst|h_count[7]  ; -20.192 ; -16873.297    ;
+; clk                                                 ; -3.000  ; -4.403        ;
+; master_reset                                        ; -3.000  ; -3.000        ;
+; pacman_top:inst|clock_divider:clkdiv_inst|pixel_clk ; -1.403  ; -65.941       ;
+; pacman_top:inst|clock_divider:clkdiv_inst|game_clk  ; -1.403  ; -28.060       ;
++-----------------------------------------------------+---------+---------------+
+
+
+----------------------------------------------
+; Slow 1200mV 0C Model Metastability Summary ;
+----------------------------------------------
+No synchronizer chains to report.
+
+
++-------------------------------------------------------------------------------+
+; Fast 1200mV 0C Model Setup Summary                                            ;
++-----------------------------------------------------+---------+---------------+
+; Clock                                               ; Slack   ; End Point TNS ;
++-----------------------------------------------------+---------+---------------+
+; pacman_top:inst|vga_controller:vga_inst|h_count[7]  ; -20.188 ; -275.565      ;
+; master_reset                                        ; -19.526 ; -237.248      ;
+; pacman_top:inst|clock_divider:clkdiv_inst|game_clk  ; -5.520  ; -79.305       ;
+; pacman_top:inst|clock_divider:clkdiv_inst|pixel_clk ; -1.662  ; -20.537       ;
+; clk                                                 ; -0.292  ; -0.292        ;
++-----------------------------------------------------+---------+---------------+
+
+
++-----------------------------------------------------------------------------+
+; Fast 1200mV 0C Model Hold Summary                                           ;
++-----------------------------------------------------+-------+---------------+
+; Clock                                               ; Slack ; End Point TNS ;
++-----------------------------------------------------+-------+---------------+
+; pacman_top:inst|clock_divider:clkdiv_inst|pixel_clk ; 0.248 ; 0.000         ;
+; pacman_top:inst|clock_divider:clkdiv_inst|game_clk  ; 0.280 ; 0.000         ;
+; clk                                                 ; 0.494 ; 0.000         ;
+; pacman_top:inst|vga_controller:vga_inst|h_count[7]  ; 0.507 ; 0.000         ;
+; master_reset                                        ; 0.833 ; 0.000         ;
++-----------------------------------------------------+-------+---------------+
+
+
++------------------------------------------------------------------------------+
+; Fast 1200mV 0C Model Recovery Summary                                        ;
++-----------------------------------------------------+--------+---------------+
+; Clock                                               ; Slack  ; End Point TNS ;
++-----------------------------------------------------+--------+---------------+
+; pacman_top:inst|clock_divider:clkdiv_inst|game_clk  ; -2.406 ; -43.185       ;
+; pacman_top:inst|clock_divider:clkdiv_inst|pixel_clk ; -1.242 ; -30.761       ;
++-----------------------------------------------------+--------+---------------+
+
+
++-----------------------------------------------------------------------------+
+; Fast 1200mV 0C Model Removal Summary                                        ;
++-----------------------------------------------------+-------+---------------+
+; Clock                                               ; Slack ; End Point TNS ;
++-----------------------------------------------------+-------+---------------+
+; pacman_top:inst|clock_divider:clkdiv_inst|pixel_clk ; 0.507 ; 0.000         ;
+; pacman_top:inst|clock_divider:clkdiv_inst|game_clk  ; 1.341 ; 0.000         ;
++-----------------------------------------------------+-------+---------------+
+
+
++------------------------------------------------------------------------------+
+; Fast 1200mV 0C Model Minimum Pulse Width Summary                             ;
++-----------------------------------------------------+--------+---------------+
+; Clock                                               ; Slack  ; End Point TNS ;
++-----------------------------------------------------+--------+---------------+
+; pacman_top:inst|vga_controller:vga_inst|h_count[7]  ; -8.807 ; -6931.846     ;
+; master_reset                                        ; -3.000 ; -8.254        ;
+; clk                                                 ; -3.000 ; -4.373        ;
+; pacman_top:inst|clock_divider:clkdiv_inst|pixel_clk ; -1.000 ; -47.000       ;
+; pacman_top:inst|clock_divider:clkdiv_inst|game_clk  ; -1.000 ; -20.000       ;
++-----------------------------------------------------+--------+---------------+
+
+
+----------------------------------------------
+; Fast 1200mV 0C Model Metastability Summary ;
+----------------------------------------------
+No synchronizer chains to report.
+
+
++---------------------------------------------------------------------------------------------------------------------+
+; Multicorner Timing Analysis Summary                                                                                 ;
++------------------------------------------------------+-----------+-------+----------+---------+---------------------+
+; Clock                                                ; Setup     ; Hold  ; Recovery ; Removal ; Minimum Pulse Width ;
++------------------------------------------------------+-----------+-------+----------+---------+---------------------+
+; Worst-case Slack                                     ; -46.624   ; 0.248 ; -5.038   ; 0.507   ; -22.163             ;
+;  clk                                                 ; -0.810    ; 0.473 ; N/A      ; N/A     ; -3.000              ;
+;  master_reset                                        ; -44.763   ; 0.833 ; N/A      ; N/A     ; -3.000              ;
+;  pacman_top:inst|clock_divider:clkdiv_inst|game_clk  ; -12.077   ; 0.280 ; -5.038   ; 1.341   ; -1.403              ;
+;  pacman_top:inst|clock_divider:clkdiv_inst|pixel_clk ; -4.924    ; 0.248 ; -2.480   ; 0.507   ; -1.403              ;
+;  pacman_top:inst|vga_controller:vga_inst|h_count[7]  ; -46.624   ; 0.284 ; N/A      ; N/A     ; -22.163             ;
+; Design-wide TNS                                      ; -1490.401 ; 0.0   ; -154.067 ; 0.0     ; -18839.035          ;
+;  clk                                                 ; -0.810    ; 0.000 ; N/A      ; N/A     ; -4.403              ;
+;  master_reset                                        ; -552.979  ; 0.000 ; N/A      ; N/A     ; -8.254              ;
+;  pacman_top:inst|clock_divider:clkdiv_inst|game_clk  ; -170.375  ; 0.000 ; -91.668  ; 0.000   ; -28.060             ;
+;  pacman_top:inst|clock_divider:clkdiv_inst|pixel_clk ; -106.147  ; 0.000 ; -62.399  ; 0.000   ; -65.941             ;
+;  pacman_top:inst|vga_controller:vga_inst|h_count[7]  ; -660.090  ; 0.000 ; N/A      ; N/A     ; -18737.631          ;
++------------------------------------------------------+-----------+-------+----------+---------+---------------------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Board Trace Model Assignments                                                                                                                                                                                                                                                                                                                                                                                   ;
++--------------+--------------+-------------------+-------------------------+-------------------------+---------------+---------------------+----------------+------------------+--------+------------------+------------------------+------------------------+--------------+---------------+-----------------+-------+---------------------+--------------------+---------------+-----------------+-------------+
+; Pin          ; I/O Standard ; Near Tline Length ; Near Tline L per Length ; Near Tline C per Length ; Near Series R ; Near Differential R ; Near Pull-up R ; Near Pull-down R ; Near C ; Far Tline Length ; Far Tline L per Length ; Far Tline C per Length ; Far Series R ; Far Pull-up R ; Far Pull-down R ; Far C ; Termination Voltage ; Far Differential R ; EBD File Name ; EBD Signal Name ; EBD Far-end ;
++--------------+--------------+-------------------+-------------------------+-------------------------+---------------+---------------------+----------------+------------------+--------+------------------+------------------------+------------------------+--------------+---------------+-----------------+-------+---------------------+--------------------+---------------+-----------------+-------------+
+; hsync        ; 3.3-V LVTTL  ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; vsync        ; 3.3-V LVTTL  ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; blue[3]      ; 3.3-V LVTTL  ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; blue[2]      ; 3.3-V LVTTL  ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; blue[1]      ; 3.3-V LVTTL  ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; blue[0]      ; 3.3-V LVTTL  ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; green[3]     ; 3.3-V LVTTL  ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; green[2]     ; 3.3-V LVTTL  ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; green[1]     ; 3.3-V LVTTL  ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; green[0]     ; 3.3-V LVTTL  ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; red[3]       ; 3.3-V LVTTL  ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; red[2]       ; 3.3-V LVTTL  ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; red[1]       ; 3.3-V LVTTL  ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; red[0]       ; 3.3-V LVTTL  ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; ~ALTERA_TDO~ ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
++--------------+--------------+-------------------+-------------------------+-------------------------+---------------+---------------------+----------------+------------------+--------+------------------+------------------------+------------------------+--------------+---------------+-----------------+-------+---------------------+--------------------+---------------+-----------------+-------------+
+
+
++---------------------------------------------------------------------------------+
+; Input Transition Times                                                          ;
++---------------------+-----------------------+-----------------+-----------------+
+; Pin                 ; I/O Standard          ; 10-90 Rise Time ; 90-10 Fall Time ;
++---------------------+-----------------------+-----------------+-----------------+
+; master_reset        ; 3.3-V LVTTL           ; 2640 ps         ; 2640 ps         ;
+; btn_up              ; 3.3-V LVTTL           ; 2640 ps         ; 2640 ps         ;
+; btn_down            ; 3.3-V LVTTL           ; 2640 ps         ; 2640 ps         ;
+; btn_left            ; 3.3-V LVTTL           ; 2640 ps         ; 2640 ps         ;
+; btn_right           ; 3.3-V LVTTL           ; 2640 ps         ; 2640 ps         ;
+; clk                 ; 3.3-V LVTTL           ; 2640 ps         ; 2640 ps         ;
+; ~ALTERA_TMS~        ; 2.5 V Schmitt Trigger ; 2000 ps         ; 2000 ps         ;
+; ~ALTERA_TCK~        ; 2.5 V Schmitt Trigger ; 2000 ps         ; 2000 ps         ;
+; ~ALTERA_TDI~        ; 2.5 V Schmitt Trigger ; 2000 ps         ; 2000 ps         ;
+; ~ALTERA_CONFIG_SEL~ ; 2.5 V                 ; 2000 ps         ; 2000 ps         ;
+; ~ALTERA_nCONFIG~    ; 2.5 V Schmitt Trigger ; 2000 ps         ; 2000 ps         ;
+; ~ALTERA_nSTATUS~    ; 2.5 V Schmitt Trigger ; 2000 ps         ; 2000 ps         ;
+; ~ALTERA_CONF_DONE~  ; 2.5 V Schmitt Trigger ; 2000 ps         ; 2000 ps         ;
++---------------------+-----------------------+-----------------+-----------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Signal Integrity Metrics (Slow 1200mv 0c Model)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           ;
++--------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+; Pin          ; I/O Standard ; Board Delay on Rise ; Board Delay on Fall ; Steady State Voh at FPGA Pin ; Steady State Vol at FPGA Pin ; Voh Max at FPGA Pin ; Vol Min at FPGA Pin ; Ringback Voltage on Rise at FPGA Pin ; Ringback Voltage on Fall at FPGA Pin ; 10-90 Rise Time at FPGA Pin ; 90-10 Fall Time at FPGA Pin ; Monotonic Rise at FPGA Pin ; Monotonic Fall at FPGA Pin ; Steady State Voh at Far-end ; Steady State Vol at Far-end ; Voh Max at Far-end ; Vol Min at Far-end ; Ringback Voltage on Rise at Far-end ; Ringback Voltage on Fall at Far-end ; 10-90 Rise Time at Far-end ; 90-10 Fall Time at Far-end ; Monotonic Rise at Far-end ; Monotonic Fall at Far-end ;
++--------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+; hsync        ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 3.73e-08 V                   ; 3.2 V               ; -0.128 V            ; 0.219 V                              ; 0.346 V                              ; 4.45e-10 s                  ; 4.51e-10 s                  ; No                         ; No                         ; 3.08 V                      ; 3.73e-08 V                  ; 3.2 V              ; -0.128 V           ; 0.219 V                             ; 0.346 V                             ; 4.45e-10 s                 ; 4.51e-10 s                 ; No                        ; No                        ;
+; vsync        ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 3.73e-08 V                   ; 3.2 V               ; -0.127 V            ; 0.219 V                              ; 0.346 V                              ; 4.45e-10 s                  ; 4.51e-10 s                  ; No                         ; No                         ; 3.08 V                      ; 3.73e-08 V                  ; 3.2 V              ; -0.127 V           ; 0.219 V                             ; 0.346 V                             ; 4.45e-10 s                 ; 4.51e-10 s                 ; No                        ; No                        ;
+; blue[3]      ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 3.73e-08 V                   ; 3.2 V               ; -0.127 V            ; 0.219 V                              ; 0.346 V                              ; 4.45e-10 s                  ; 4.51e-10 s                  ; No                         ; No                         ; 3.08 V                      ; 3.73e-08 V                  ; 3.2 V              ; -0.127 V           ; 0.219 V                             ; 0.346 V                             ; 4.45e-10 s                 ; 4.51e-10 s                 ; No                        ; No                        ;
+; blue[2]      ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 3.73e-08 V                   ; 3.2 V               ; -0.128 V            ; 0.219 V                              ; 0.346 V                              ; 4.45e-10 s                  ; 4.51e-10 s                  ; No                         ; No                         ; 3.08 V                      ; 3.73e-08 V                  ; 3.2 V              ; -0.128 V           ; 0.219 V                             ; 0.346 V                             ; 4.45e-10 s                 ; 4.51e-10 s                 ; No                        ; No                        ;
+; blue[1]      ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 3.73e-08 V                   ; 3.2 V               ; -0.128 V            ; 0.219 V                              ; 0.346 V                              ; 4.45e-10 s                  ; 4.51e-10 s                  ; No                         ; No                         ; 3.08 V                      ; 3.73e-08 V                  ; 3.2 V              ; -0.128 V           ; 0.219 V                             ; 0.346 V                             ; 4.45e-10 s                 ; 4.51e-10 s                 ; No                        ; No                        ;
+; blue[0]      ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 3.73e-08 V                   ; 3.2 V               ; -0.128 V            ; 0.219 V                              ; 0.346 V                              ; 4.45e-10 s                  ; 4.51e-10 s                  ; No                         ; No                         ; 3.08 V                      ; 3.73e-08 V                  ; 3.2 V              ; -0.128 V           ; 0.219 V                             ; 0.346 V                             ; 4.45e-10 s                 ; 4.51e-10 s                 ; No                        ; No                        ;
+; green[3]     ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 3.73e-08 V                   ; 3.2 V               ; -0.128 V            ; 0.219 V                              ; 0.346 V                              ; 4.45e-10 s                  ; 4.51e-10 s                  ; No                         ; No                         ; 3.08 V                      ; 3.73e-08 V                  ; 3.2 V              ; -0.128 V           ; 0.219 V                             ; 0.346 V                             ; 4.45e-10 s                 ; 4.51e-10 s                 ; No                        ; No                        ;
+; green[2]     ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 3.73e-08 V                   ; 3.2 V               ; -0.127 V            ; 0.219 V                              ; 0.346 V                              ; 4.45e-10 s                  ; 4.51e-10 s                  ; No                         ; No                         ; 3.08 V                      ; 3.73e-08 V                  ; 3.2 V              ; -0.127 V           ; 0.219 V                             ; 0.346 V                             ; 4.45e-10 s                 ; 4.51e-10 s                 ; No                        ; No                        ;
+; green[1]     ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 3.73e-08 V                   ; 3.2 V               ; -0.127 V            ; 0.219 V                              ; 0.346 V                              ; 4.45e-10 s                  ; 4.51e-10 s                  ; No                         ; No                         ; 3.08 V                      ; 3.73e-08 V                  ; 3.2 V              ; -0.127 V           ; 0.219 V                             ; 0.346 V                             ; 4.45e-10 s                 ; 4.51e-10 s                 ; No                        ; No                        ;
+; green[0]     ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 3.73e-08 V                   ; 3.2 V               ; -0.128 V            ; 0.219 V                              ; 0.346 V                              ; 4.45e-10 s                  ; 4.51e-10 s                  ; No                         ; No                         ; 3.08 V                      ; 3.73e-08 V                  ; 3.2 V              ; -0.128 V           ; 0.219 V                             ; 0.346 V                             ; 4.45e-10 s                 ; 4.51e-10 s                 ; No                        ; No                        ;
+; red[3]       ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 3.73e-08 V                   ; 3.2 V               ; -0.128 V            ; 0.219 V                              ; 0.346 V                              ; 4.45e-10 s                  ; 4.51e-10 s                  ; No                         ; No                         ; 3.08 V                      ; 3.73e-08 V                  ; 3.2 V              ; -0.128 V           ; 0.219 V                             ; 0.346 V                             ; 4.45e-10 s                 ; 4.51e-10 s                 ; No                        ; No                        ;
+; red[2]       ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 3.73e-08 V                   ; 3.2 V               ; -0.127 V            ; 0.219 V                              ; 0.346 V                              ; 4.45e-10 s                  ; 4.51e-10 s                  ; No                         ; No                         ; 3.08 V                      ; 3.73e-08 V                  ; 3.2 V              ; -0.127 V           ; 0.219 V                             ; 0.346 V                             ; 4.45e-10 s                 ; 4.51e-10 s                 ; No                        ; No                        ;
+; red[1]       ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 3.73e-08 V                   ; 3.2 V               ; -0.127 V            ; 0.219 V                              ; 0.346 V                              ; 4.45e-10 s                  ; 4.51e-10 s                  ; No                         ; No                         ; 3.08 V                      ; 3.73e-08 V                  ; 3.2 V              ; -0.127 V           ; 0.219 V                             ; 0.346 V                             ; 4.45e-10 s                 ; 4.51e-10 s                 ; No                        ; No                        ;
+; red[0]       ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 3.73e-08 V                   ; 3.2 V               ; -0.128 V            ; 0.219 V                              ; 0.346 V                              ; 4.45e-10 s                  ; 4.51e-10 s                  ; No                         ; No                         ; 3.08 V                      ; 3.73e-08 V                  ; 3.2 V              ; -0.128 V           ; 0.219 V                             ; 0.346 V                             ; 4.45e-10 s                 ; 4.51e-10 s                 ; No                        ; No                        ;
+; ~ALTERA_TDO~ ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 1.39e-08 V                   ; 2.39 V              ; -0.0409 V           ; 0.21 V                               ; 0.121 V                              ; 4.7e-10 s                   ; 5.93e-10 s                  ; No                         ; Yes                        ; 2.32 V                      ; 1.39e-08 V                  ; 2.39 V             ; -0.0409 V          ; 0.21 V                              ; 0.121 V                             ; 4.7e-10 s                  ; 5.93e-10 s                 ; No                        ; Yes                       ;
++--------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Signal Integrity Metrics (Slow 1200mv 85c Model)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          ;
++--------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+; Pin          ; I/O Standard ; Board Delay on Rise ; Board Delay on Fall ; Steady State Voh at FPGA Pin ; Steady State Vol at FPGA Pin ; Voh Max at FPGA Pin ; Vol Min at FPGA Pin ; Ringback Voltage on Rise at FPGA Pin ; Ringback Voltage on Fall at FPGA Pin ; 10-90 Rise Time at FPGA Pin ; 90-10 Fall Time at FPGA Pin ; Monotonic Rise at FPGA Pin ; Monotonic Fall at FPGA Pin ; Steady State Voh at Far-end ; Steady State Vol at Far-end ; Voh Max at Far-end ; Vol Min at Far-end ; Ringback Voltage on Rise at Far-end ; Ringback Voltage on Fall at Far-end ; 10-90 Rise Time at Far-end ; 90-10 Fall Time at Far-end ; Monotonic Rise at Far-end ; Monotonic Fall at Far-end ;
++--------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+; hsync        ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 3.41e-06 V                   ; 3.16 V              ; -0.0694 V           ; 0.259 V                              ; 0.209 V                              ; 4.69e-10 s                  ; 6.21e-10 s                  ; No                         ; No                         ; 3.08 V                      ; 3.41e-06 V                  ; 3.16 V             ; -0.0694 V          ; 0.259 V                             ; 0.209 V                             ; 4.69e-10 s                 ; 6.21e-10 s                 ; No                        ; No                        ;
+; vsync        ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 3.41e-06 V                   ; 3.16 V              ; -0.0688 V           ; 0.26 V                               ; 0.209 V                              ; 4.69e-10 s                  ; 6.21e-10 s                  ; No                         ; No                         ; 3.08 V                      ; 3.41e-06 V                  ; 3.16 V             ; -0.0688 V          ; 0.26 V                              ; 0.209 V                             ; 4.69e-10 s                 ; 6.21e-10 s                 ; No                        ; No                        ;
+; blue[3]      ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 3.41e-06 V                   ; 3.16 V              ; -0.0688 V           ; 0.26 V                               ; 0.209 V                              ; 4.69e-10 s                  ; 6.21e-10 s                  ; No                         ; No                         ; 3.08 V                      ; 3.41e-06 V                  ; 3.16 V             ; -0.0688 V          ; 0.26 V                              ; 0.209 V                             ; 4.69e-10 s                 ; 6.21e-10 s                 ; No                        ; No                        ;
+; blue[2]      ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 3.41e-06 V                   ; 3.16 V              ; -0.0694 V           ; 0.259 V                              ; 0.209 V                              ; 4.69e-10 s                  ; 6.21e-10 s                  ; No                         ; No                         ; 3.08 V                      ; 3.41e-06 V                  ; 3.16 V             ; -0.0694 V          ; 0.259 V                             ; 0.209 V                             ; 4.69e-10 s                 ; 6.21e-10 s                 ; No                        ; No                        ;
+; blue[1]      ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 3.41e-06 V                   ; 3.16 V              ; -0.0694 V           ; 0.259 V                              ; 0.209 V                              ; 4.69e-10 s                  ; 6.21e-10 s                  ; No                         ; No                         ; 3.08 V                      ; 3.41e-06 V                  ; 3.16 V             ; -0.0694 V          ; 0.259 V                             ; 0.209 V                             ; 4.69e-10 s                 ; 6.21e-10 s                 ; No                        ; No                        ;
+; blue[0]      ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 3.41e-06 V                   ; 3.16 V              ; -0.0694 V           ; 0.259 V                              ; 0.209 V                              ; 4.69e-10 s                  ; 6.21e-10 s                  ; No                         ; No                         ; 3.08 V                      ; 3.41e-06 V                  ; 3.16 V             ; -0.0694 V          ; 0.259 V                             ; 0.209 V                             ; 4.69e-10 s                 ; 6.21e-10 s                 ; No                        ; No                        ;
+; green[3]     ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 3.41e-06 V                   ; 3.16 V              ; -0.0694 V           ; 0.259 V                              ; 0.209 V                              ; 4.69e-10 s                  ; 6.21e-10 s                  ; No                         ; No                         ; 3.08 V                      ; 3.41e-06 V                  ; 3.16 V             ; -0.0694 V          ; 0.259 V                             ; 0.209 V                             ; 4.69e-10 s                 ; 6.21e-10 s                 ; No                        ; No                        ;
+; green[2]     ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 3.41e-06 V                   ; 3.16 V              ; -0.0688 V           ; 0.26 V                               ; 0.209 V                              ; 4.69e-10 s                  ; 6.21e-10 s                  ; No                         ; No                         ; 3.08 V                      ; 3.41e-06 V                  ; 3.16 V             ; -0.0688 V          ; 0.26 V                              ; 0.209 V                             ; 4.69e-10 s                 ; 6.21e-10 s                 ; No                        ; No                        ;
+; green[1]     ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 3.41e-06 V                   ; 3.16 V              ; -0.0688 V           ; 0.26 V                               ; 0.209 V                              ; 4.69e-10 s                  ; 6.21e-10 s                  ; No                         ; No                         ; 3.08 V                      ; 3.41e-06 V                  ; 3.16 V             ; -0.0688 V          ; 0.26 V                              ; 0.209 V                             ; 4.69e-10 s                 ; 6.21e-10 s                 ; No                        ; No                        ;
+; green[0]     ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 3.41e-06 V                   ; 3.16 V              ; -0.0694 V           ; 0.259 V                              ; 0.209 V                              ; 4.69e-10 s                  ; 6.21e-10 s                  ; No                         ; No                         ; 3.08 V                      ; 3.41e-06 V                  ; 3.16 V             ; -0.0694 V          ; 0.259 V                             ; 0.209 V                             ; 4.69e-10 s                 ; 6.21e-10 s                 ; No                        ; No                        ;
+; red[3]       ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 3.41e-06 V                   ; 3.16 V              ; -0.0694 V           ; 0.259 V                              ; 0.209 V                              ; 4.69e-10 s                  ; 6.21e-10 s                  ; No                         ; No                         ; 3.08 V                      ; 3.41e-06 V                  ; 3.16 V             ; -0.0694 V          ; 0.259 V                             ; 0.209 V                             ; 4.69e-10 s                 ; 6.21e-10 s                 ; No                        ; No                        ;
+; red[2]       ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 3.41e-06 V                   ; 3.16 V              ; -0.0688 V           ; 0.26 V                               ; 0.209 V                              ; 4.69e-10 s                  ; 6.21e-10 s                  ; No                         ; No                         ; 3.08 V                      ; 3.41e-06 V                  ; 3.16 V             ; -0.0688 V          ; 0.26 V                              ; 0.209 V                             ; 4.69e-10 s                 ; 6.21e-10 s                 ; No                        ; No                        ;
+; red[1]       ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 3.41e-06 V                   ; 3.16 V              ; -0.0688 V           ; 0.26 V                               ; 0.209 V                              ; 4.69e-10 s                  ; 6.21e-10 s                  ; No                         ; No                         ; 3.08 V                      ; 3.41e-06 V                  ; 3.16 V             ; -0.0688 V          ; 0.26 V                              ; 0.209 V                             ; 4.69e-10 s                 ; 6.21e-10 s                 ; No                        ; No                        ;
+; red[0]       ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 3.41e-06 V                   ; 3.16 V              ; -0.0694 V           ; 0.259 V                              ; 0.209 V                              ; 4.69e-10 s                  ; 6.21e-10 s                  ; No                         ; No                         ; 3.08 V                      ; 3.41e-06 V                  ; 3.16 V             ; -0.0694 V          ; 0.259 V                             ; 0.209 V                             ; 4.69e-10 s                 ; 6.21e-10 s                 ; No                        ; No                        ;
+; ~ALTERA_TDO~ ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 1.97e-06 V                   ; 2.36 V              ; -0.0173 V           ; 0.144 V                              ; 0.094 V                              ; 6.44e-10 s                  ; 7.2e-10 s                   ; No                         ; Yes                        ; 2.32 V                      ; 1.97e-06 V                  ; 2.36 V             ; -0.0173 V          ; 0.144 V                             ; 0.094 V                             ; 6.44e-10 s                 ; 7.2e-10 s                  ; No                        ; Yes                       ;
++--------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Signal Integrity Metrics (Fast 1200mv 0c Model)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           ;
++--------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+; Pin          ; I/O Standard ; Board Delay on Rise ; Board Delay on Fall ; Steady State Voh at FPGA Pin ; Steady State Vol at FPGA Pin ; Voh Max at FPGA Pin ; Vol Min at FPGA Pin ; Ringback Voltage on Rise at FPGA Pin ; Ringback Voltage on Fall at FPGA Pin ; 10-90 Rise Time at FPGA Pin ; 90-10 Fall Time at FPGA Pin ; Monotonic Rise at FPGA Pin ; Monotonic Fall at FPGA Pin ; Steady State Voh at Far-end ; Steady State Vol at Far-end ; Voh Max at Far-end ; Vol Min at Far-end ; Ringback Voltage on Rise at Far-end ; Ringback Voltage on Fall at Far-end ; 10-90 Rise Time at Far-end ; 90-10 Fall Time at Far-end ; Monotonic Rise at Far-end ; Monotonic Fall at Far-end ;
++--------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+; hsync        ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.46 V                       ; 5.04e-07 V                   ; 3.65 V              ; -0.0209 V           ; 0.391 V                              ; 0.09 V                               ; 2.79e-10 s                  ; 3.95e-10 s                  ; No                         ; Yes                        ; 3.46 V                      ; 5.04e-07 V                  ; 3.65 V             ; -0.0209 V          ; 0.391 V                             ; 0.09 V                              ; 2.79e-10 s                 ; 3.95e-10 s                 ; No                        ; Yes                       ;
+; vsync        ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.46 V                       ; 5.04e-07 V                   ; 3.64 V              ; -0.0201 V           ; 0.391 V                              ; 0.088 V                              ; 2.79e-10 s                  ; 3.95e-10 s                  ; No                         ; Yes                        ; 3.46 V                      ; 5.04e-07 V                  ; 3.64 V             ; -0.0201 V          ; 0.391 V                             ; 0.088 V                             ; 2.79e-10 s                 ; 3.95e-10 s                 ; No                        ; Yes                       ;
+; blue[3]      ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.46 V                       ; 5.04e-07 V                   ; 3.64 V              ; -0.0201 V           ; 0.391 V                              ; 0.088 V                              ; 2.79e-10 s                  ; 3.95e-10 s                  ; No                         ; Yes                        ; 3.46 V                      ; 5.04e-07 V                  ; 3.64 V             ; -0.0201 V          ; 0.391 V                             ; 0.088 V                             ; 2.79e-10 s                 ; 3.95e-10 s                 ; No                        ; Yes                       ;
+; blue[2]      ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.46 V                       ; 5.04e-07 V                   ; 3.65 V              ; -0.0209 V           ; 0.391 V                              ; 0.09 V                               ; 2.79e-10 s                  ; 3.95e-10 s                  ; No                         ; Yes                        ; 3.46 V                      ; 5.04e-07 V                  ; 3.65 V             ; -0.0209 V          ; 0.391 V                             ; 0.09 V                              ; 2.79e-10 s                 ; 3.95e-10 s                 ; No                        ; Yes                       ;
+; blue[1]      ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.46 V                       ; 5.04e-07 V                   ; 3.65 V              ; -0.0209 V           ; 0.391 V                              ; 0.09 V                               ; 2.79e-10 s                  ; 3.95e-10 s                  ; No                         ; Yes                        ; 3.46 V                      ; 5.04e-07 V                  ; 3.65 V             ; -0.0209 V          ; 0.391 V                             ; 0.09 V                              ; 2.79e-10 s                 ; 3.95e-10 s                 ; No                        ; Yes                       ;
+; blue[0]      ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.46 V                       ; 5.04e-07 V                   ; 3.65 V              ; -0.0209 V           ; 0.391 V                              ; 0.09 V                               ; 2.79e-10 s                  ; 3.95e-10 s                  ; No                         ; Yes                        ; 3.46 V                      ; 5.04e-07 V                  ; 3.65 V             ; -0.0209 V          ; 0.391 V                             ; 0.09 V                              ; 2.79e-10 s                 ; 3.95e-10 s                 ; No                        ; Yes                       ;
+; green[3]     ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.46 V                       ; 5.04e-07 V                   ; 3.65 V              ; -0.0209 V           ; 0.391 V                              ; 0.09 V                               ; 2.79e-10 s                  ; 3.95e-10 s                  ; No                         ; Yes                        ; 3.46 V                      ; 5.04e-07 V                  ; 3.65 V             ; -0.0209 V          ; 0.391 V                             ; 0.09 V                              ; 2.79e-10 s                 ; 3.95e-10 s                 ; No                        ; Yes                       ;
+; green[2]     ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.46 V                       ; 5.04e-07 V                   ; 3.64 V              ; -0.0201 V           ; 0.391 V                              ; 0.088 V                              ; 2.79e-10 s                  ; 3.95e-10 s                  ; No                         ; Yes                        ; 3.46 V                      ; 5.04e-07 V                  ; 3.64 V             ; -0.0201 V          ; 0.391 V                             ; 0.088 V                             ; 2.79e-10 s                 ; 3.95e-10 s                 ; No                        ; Yes                       ;
+; green[1]     ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.46 V                       ; 5.04e-07 V                   ; 3.64 V              ; -0.0201 V           ; 0.391 V                              ; 0.088 V                              ; 2.79e-10 s                  ; 3.95e-10 s                  ; No                         ; Yes                        ; 3.46 V                      ; 5.04e-07 V                  ; 3.64 V             ; -0.0201 V          ; 0.391 V                             ; 0.088 V                             ; 2.79e-10 s                 ; 3.95e-10 s                 ; No                        ; Yes                       ;
+; green[0]     ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.46 V                       ; 5.04e-07 V                   ; 3.65 V              ; -0.0209 V           ; 0.391 V                              ; 0.09 V                               ; 2.79e-10 s                  ; 3.95e-10 s                  ; No                         ; Yes                        ; 3.46 V                      ; 5.04e-07 V                  ; 3.65 V             ; -0.0209 V          ; 0.391 V                             ; 0.09 V                              ; 2.79e-10 s                 ; 3.95e-10 s                 ; No                        ; Yes                       ;
+; red[3]       ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.46 V                       ; 5.04e-07 V                   ; 3.65 V              ; -0.0209 V           ; 0.391 V                              ; 0.09 V                               ; 2.79e-10 s                  ; 3.95e-10 s                  ; No                         ; Yes                        ; 3.46 V                      ; 5.04e-07 V                  ; 3.65 V             ; -0.0209 V          ; 0.391 V                             ; 0.09 V                              ; 2.79e-10 s                 ; 3.95e-10 s                 ; No                        ; Yes                       ;
+; red[2]       ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.46 V                       ; 5.04e-07 V                   ; 3.64 V              ; -0.0201 V           ; 0.391 V                              ; 0.088 V                              ; 2.79e-10 s                  ; 3.95e-10 s                  ; No                         ; Yes                        ; 3.46 V                      ; 5.04e-07 V                  ; 3.64 V             ; -0.0201 V          ; 0.391 V                             ; 0.088 V                             ; 2.79e-10 s                 ; 3.95e-10 s                 ; No                        ; Yes                       ;
+; red[1]       ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.46 V                       ; 5.04e-07 V                   ; 3.64 V              ; -0.0201 V           ; 0.391 V                              ; 0.088 V                              ; 2.79e-10 s                  ; 3.95e-10 s                  ; No                         ; Yes                        ; 3.46 V                      ; 5.04e-07 V                  ; 3.64 V             ; -0.0201 V          ; 0.391 V                             ; 0.088 V                             ; 2.79e-10 s                 ; 3.95e-10 s                 ; No                        ; Yes                       ;
+; red[0]       ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.46 V                       ; 5.04e-07 V                   ; 3.65 V              ; -0.0209 V           ; 0.391 V                              ; 0.09 V                               ; 2.79e-10 s                  ; 3.95e-10 s                  ; No                         ; Yes                        ; 3.46 V                      ; 5.04e-07 V                  ; 3.65 V             ; -0.0209 V          ; 0.391 V                             ; 0.09 V                              ; 2.79e-10 s                 ; 3.95e-10 s                 ; No                        ; Yes                       ;
+; ~ALTERA_TDO~ ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 1.68e-07 V                   ; 2.73 V              ; -0.0395 V           ; 0.361 V                              ; 0.109 V                              ; 3.1e-10 s                   ; 4.41e-10 s                  ; No                         ; Yes                        ; 2.62 V                      ; 1.68e-07 V                  ; 2.73 V             ; -0.0395 V          ; 0.361 V                             ; 0.109 V                             ; 3.1e-10 s                  ; 4.41e-10 s                 ; No                        ; Yes                       ;
++--------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Setup Transfers                                                                                                                                                 ;
++-----------------------------------------------------+-----------------------------------------------------+--------------+-----------+--------------+-----------+
+; From Clock                                          ; To Clock                                            ; RR Paths     ; FR Paths  ; RF Paths     ; FF Paths  ;
++-----------------------------------------------------+-----------------------------------------------------+--------------+-----------+--------------+-----------+
+; pacman_top:inst|clock_divider:clkdiv_inst|pixel_clk ; clk                                                 ; 1            ; 1         ; 0            ; 0         ;
+; pacman_top:inst|clock_divider:clkdiv_inst|game_clk  ; master_reset                                        ; 0            ; 0         ; 10           ; 0         ;
+; pacman_top:inst|clock_divider:clkdiv_inst|pixel_clk ; master_reset                                        ; 1121796880   ; 0         ; 0            ; 0         ;
+; pacman_top:inst|vga_controller:vga_inst|h_count[7]  ; master_reset                                        ; 163250340    ; 163250340 ; 0            ; 0         ;
+; master_reset                                        ; pacman_top:inst|clock_divider:clkdiv_inst|game_clk  ; 3570         ; 7150      ; 0            ; 0         ;
+; pacman_top:inst|clock_divider:clkdiv_inst|game_clk  ; pacman_top:inst|clock_divider:clkdiv_inst|game_clk  ; 42894        ; 0         ; 0            ; 0         ;
+; pacman_top:inst|clock_divider:clkdiv_inst|game_clk  ; pacman_top:inst|clock_divider:clkdiv_inst|pixel_clk ; 1            ; 1         ; 0            ; 0         ;
+; pacman_top:inst|clock_divider:clkdiv_inst|pixel_clk ; pacman_top:inst|clock_divider:clkdiv_inst|pixel_clk ; 939          ; 0         ; 0            ; 0         ;
+; pacman_top:inst|vga_controller:vga_inst|h_count[7]  ; pacman_top:inst|clock_divider:clkdiv_inst|pixel_clk ; 111          ; 16        ; 0            ; 0         ;
+; pacman_top:inst|clock_divider:clkdiv_inst|pixel_clk ; pacman_top:inst|vga_controller:vga_inst|h_count[7]  ; > 2147483647 ; 0         ; > 2147483647 ; 0         ;
+; pacman_top:inst|vga_controller:vga_inst|h_count[7]  ; pacman_top:inst|vga_controller:vga_inst|h_count[7]  ; 327673867    ; 327673867 ; 326500680    ; 326500680 ;
++-----------------------------------------------------+-----------------------------------------------------+--------------+-----------+--------------+-----------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Hold Transfers                                                                                                                                                  ;
++-----------------------------------------------------+-----------------------------------------------------+--------------+-----------+--------------+-----------+
+; From Clock                                          ; To Clock                                            ; RR Paths     ; FR Paths  ; RF Paths     ; FF Paths  ;
++-----------------------------------------------------+-----------------------------------------------------+--------------+-----------+--------------+-----------+
+; pacman_top:inst|clock_divider:clkdiv_inst|pixel_clk ; clk                                                 ; 1            ; 1         ; 0            ; 0         ;
+; pacman_top:inst|clock_divider:clkdiv_inst|game_clk  ; master_reset                                        ; 0            ; 0         ; 10           ; 0         ;
+; pacman_top:inst|clock_divider:clkdiv_inst|pixel_clk ; master_reset                                        ; 1121796880   ; 0         ; 0            ; 0         ;
+; pacman_top:inst|vga_controller:vga_inst|h_count[7]  ; master_reset                                        ; 163250340    ; 163250340 ; 0            ; 0         ;
+; master_reset                                        ; pacman_top:inst|clock_divider:clkdiv_inst|game_clk  ; 3570         ; 7150      ; 0            ; 0         ;
+; pacman_top:inst|clock_divider:clkdiv_inst|game_clk  ; pacman_top:inst|clock_divider:clkdiv_inst|game_clk  ; 42894        ; 0         ; 0            ; 0         ;
+; pacman_top:inst|clock_divider:clkdiv_inst|game_clk  ; pacman_top:inst|clock_divider:clkdiv_inst|pixel_clk ; 1            ; 1         ; 0            ; 0         ;
+; pacman_top:inst|clock_divider:clkdiv_inst|pixel_clk ; pacman_top:inst|clock_divider:clkdiv_inst|pixel_clk ; 939          ; 0         ; 0            ; 0         ;
+; pacman_top:inst|vga_controller:vga_inst|h_count[7]  ; pacman_top:inst|clock_divider:clkdiv_inst|pixel_clk ; 111          ; 16        ; 0            ; 0         ;
+; pacman_top:inst|clock_divider:clkdiv_inst|pixel_clk ; pacman_top:inst|vga_controller:vga_inst|h_count[7]  ; > 2147483647 ; 0         ; > 2147483647 ; 0         ;
+; pacman_top:inst|vga_controller:vga_inst|h_count[7]  ; pacman_top:inst|vga_controller:vga_inst|h_count[7]  ; 327673867    ; 327673867 ; 326500680    ; 326500680 ;
++-----------------------------------------------------+-----------------------------------------------------+--------------+-----------+--------------+-----------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Recovery Transfers                                                                                                                                   ;
++----------------------------------------------------+-----------------------------------------------------+----------+----------+----------+----------+
+; From Clock                                         ; To Clock                                            ; RR Paths ; FR Paths ; RF Paths ; FF Paths ;
++----------------------------------------------------+-----------------------------------------------------+----------+----------+----------+----------+
+; master_reset                                       ; pacman_top:inst|clock_divider:clkdiv_inst|game_clk  ; 20       ; 20       ; 0        ; 0        ;
+; pacman_top:inst|clock_divider:clkdiv_inst|game_clk ; pacman_top:inst|clock_divider:clkdiv_inst|game_clk  ; 200      ; 0        ; 0        ; 0        ;
+; master_reset                                       ; pacman_top:inst|clock_divider:clkdiv_inst|pixel_clk ; 26       ; 26       ; 0        ; 0        ;
++----------------------------------------------------+-----------------------------------------------------+----------+----------+----------+----------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Removal Transfers                                                                                                                                    ;
++----------------------------------------------------+-----------------------------------------------------+----------+----------+----------+----------+
+; From Clock                                         ; To Clock                                            ; RR Paths ; FR Paths ; RF Paths ; FF Paths ;
++----------------------------------------------------+-----------------------------------------------------+----------+----------+----------+----------+
+; master_reset                                       ; pacman_top:inst|clock_divider:clkdiv_inst|game_clk  ; 20       ; 20       ; 0        ; 0        ;
+; pacman_top:inst|clock_divider:clkdiv_inst|game_clk ; pacman_top:inst|clock_divider:clkdiv_inst|game_clk  ; 200      ; 0        ; 0        ; 0        ;
+; master_reset                                       ; pacman_top:inst|clock_divider:clkdiv_inst|pixel_clk ; 26       ; 26       ; 0        ; 0        ;
++----------------------------------------------------+-----------------------------------------------------+----------+----------+----------+----------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
+
+
+---------------
+; Report TCCS ;
+---------------
+No dedicated SERDES Transmitter circuitry present in device or used in design
+
+
+---------------
+; Report RSKM ;
+---------------
+No non-DPA dedicated SERDES Receiver circuitry present in device or used in design
+
+
++------------------------------------------------+
+; Unconstrained Paths Summary                    ;
++---------------------------------+-------+------+
+; Property                        ; Setup ; Hold ;
++---------------------------------+-------+------+
+; Illegal Clocks                  ; 0     ; 0    ;
+; Unconstrained Clocks            ; 0     ; 0    ;
+; Unconstrained Input Ports       ; 5     ; 5    ;
+; Unconstrained Input Port Paths  ; 32    ; 32   ;
+; Unconstrained Output Ports      ; 14    ; 14   ;
+; Unconstrained Output Port Paths ; 635   ; 635  ;
++---------------------------------+-------+------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------+
+; Clock Status Summary                                                                                                           ;
++-----------------------------------------------------+-----------------------------------------------------+------+-------------+
+; Target                                              ; Clock                                               ; Type ; Status      ;
++-----------------------------------------------------+-----------------------------------------------------+------+-------------+
+; clk                                                 ; clk                                                 ; Base ; Constrained ;
+; master_reset                                        ; master_reset                                        ; Base ; Constrained ;
+; pacman_top:inst|clock_divider:clkdiv_inst|game_clk  ; pacman_top:inst|clock_divider:clkdiv_inst|game_clk  ; Base ; Constrained ;
+; pacman_top:inst|clock_divider:clkdiv_inst|pixel_clk ; pacman_top:inst|clock_divider:clkdiv_inst|pixel_clk ; Base ; Constrained ;
+; pacman_top:inst|vga_controller:vga_inst|h_count[7]  ; pacman_top:inst|vga_controller:vga_inst|h_count[7]  ; Base ; Constrained ;
++-----------------------------------------------------+-----------------------------------------------------+------+-------------+
+
+
++-----------------------------------------------------------------------------------------------------+
+; Unconstrained Input Ports                                                                           ;
++--------------+--------------------------------------------------------------------------------------+
+; Input Port   ; Comment                                                                              ;
++--------------+--------------------------------------------------------------------------------------+
+; btn_down     ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; btn_left     ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; btn_right    ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; btn_up       ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; master_reset ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
++--------------+--------------------------------------------------------------------------------------+
+
+
++-----------------------------------------------------------------------------------------------------+
+; Unconstrained Output Ports                                                                          ;
++-------------+---------------------------------------------------------------------------------------+
+; Output Port ; Comment                                                                               ;
++-------------+---------------------------------------------------------------------------------------+
+; blue[0]     ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; blue[1]     ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; blue[2]     ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; blue[3]     ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; green[0]    ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; green[1]    ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; green[2]    ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; green[3]    ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; hsync       ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; red[0]      ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; red[1]      ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; red[2]      ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; red[3]      ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; vsync       ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
++-------------+---------------------------------------------------------------------------------------+
+
+
++-----------------------------------------------------------------------------------------------------+
+; Unconstrained Input Ports                                                                           ;
++--------------+--------------------------------------------------------------------------------------+
+; Input Port   ; Comment                                                                              ;
++--------------+--------------------------------------------------------------------------------------+
+; btn_down     ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; btn_left     ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; btn_right    ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; btn_up       ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; master_reset ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
++--------------+--------------------------------------------------------------------------------------+
+
+
++-----------------------------------------------------------------------------------------------------+
+; Unconstrained Output Ports                                                                          ;
++-------------+---------------------------------------------------------------------------------------+
+; Output Port ; Comment                                                                               ;
++-------------+---------------------------------------------------------------------------------------+
+; blue[0]     ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; blue[1]     ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; blue[2]     ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; blue[3]     ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; green[0]    ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; green[1]    ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; green[2]    ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; green[3]    ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; hsync       ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; red[0]      ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; red[1]      ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; red[2]      ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; red[3]      ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; vsync       ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
++-------------+---------------------------------------------------------------------------------------+
+
+
++--------------------------+
+; Timing Analyzer Messages ;
++--------------------------+
+Info: *******************************************************************
+Info: Running Quartus Prime Timing Analyzer
+    Info: Version 18.1.0 Build 625 09/12/2018 SJ Lite Edition
+    Info: Processing started: Wed Apr 23 23:46:15 2025
+Info: Command: quartus_sta Pacman -c Pacman
+Info: qsta_default_script.tcl version: #1
+Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
+Info (20030): Parallel compilation is enabled and will use 4 of the 4 processors detected
+Info (21077): Low junction temperature is 0 degrees C
+Info (21077): High junction temperature is 85 degrees C
+Warning (335093): The Timing Analyzer is analyzing 32 combinational loops as latches. For more details, run the Check Timing command in the Timing Analyzer or view the "User-Specified and Inferred Latches" table in the Analysis & Synthesis report.
+Critical Warning (332012): Synopsys Design Constraints File file not found: 'Pacman.sdc'. A Synopsys Design Constraints File is required by the Timing Analyzer to get proper timing constraints. Without it, the Compiler will not properly optimize the design.
+Info (332142): No user constrained base clocks found in the design. Calling "derive_clocks -period 1.0"
+Info (332105): Deriving Clocks
+    Info (332105): create_clock -period 1.000 -name pacman_top:inst|clock_divider:clkdiv_inst|pixel_clk pacman_top:inst|clock_divider:clkdiv_inst|pixel_clk
+    Info (332105): create_clock -period 1.000 -name clk clk
+    Info (332105): create_clock -period 1.000 -name pacman_top:inst|clock_divider:clkdiv_inst|game_clk pacman_top:inst|clock_divider:clkdiv_inst|game_clk
+    Info (332105): create_clock -period 1.000 -name master_reset master_reset
+    Info (332105): create_clock -period 1.000 -name pacman_top:inst|vga_controller:vga_inst|h_count[7] pacman_top:inst|vga_controller:vga_inst|h_count[7]
+Info (332097): The following timing edges are non-unate.  The Timing Analyzer will assume pos-unate behavior for these edges in the clock network.
+    Info (332098): Cell: inst|vga_inst|LessThan6~0  from: datad  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|StageOut[41]~186  from: datad  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|StageOut[42]~185  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|StageOut[43]~184  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|StageOut[44]~183  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|StageOut[51]~187  from: datac  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|StageOut[61]~188  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|StageOut[71]~189  from: datad  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|StageOut[81]~190  from: datac  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|StageOut[91]~160  from: datad  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|StageOut[92]~159  from: datad  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|StageOut[93]~158  from: datac  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|StageOut[94]~157  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|StageOut[97]~156  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_2~2  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_2~4  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_2~6  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_3~2  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_3~2  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_3~4  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_3~4  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_3~4  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_3~6  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_3~6  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_3~6  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_3~8  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_3~8  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_3~8  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_4~10  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_4~10  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_4~10  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_4~2  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_4~2  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_4~4  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_4~4  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_4~4  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_4~6  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_4~6  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_4~6  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_4~8  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_4~8  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_4~8  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_5~10  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_5~10  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_5~10  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_5~12  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_5~12  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_5~12  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_5~2  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_5~2  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_5~4  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_5~4  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_5~4  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_5~6  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_5~6  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_5~6  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_5~8  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_5~8  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_5~8  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_6~10  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_6~10  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_6~10  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_6~12  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_6~12  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_6~12  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_6~14  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_6~14  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_6~14  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_6~2  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_6~2  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_6~4  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_6~4  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_6~4  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_6~6  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_6~6  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_6~6  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_6~8  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_6~8  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_6~8  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_7~10  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_7~10  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_7~10  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_7~12  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_7~12  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_7~12  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_7~14  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_7~14  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_7~14  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_7~16  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_7~16  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_7~16  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_7~2  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_7~2  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_7~4  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_7~4  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_7~4  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_7~6  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_7~6  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_7~6  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_7~8  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_7~8  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_7~8  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_8~10  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_8~10  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_8~10  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_8~12  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_8~12  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_8~12  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_8~14  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_8~14  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_8~14  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_8~16  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_8~16  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_8~16  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_8~18  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_8~18  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_8~18  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_8~2  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_8~2  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_8~4  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_8~4  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_8~4  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_8~6  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_8~6  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_8~6  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_8~8  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_8~8  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_8~8  from: datab  to: combout
+Info (332143): No user constrained clock uncertainty found in the design. Calling "derive_clock_uncertainty"
+Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in the Timing Analyzer to see clock uncertainties.
+Info: Found TIMING_ANALYZER_REPORT_SCRIPT_INCLUDE_DEFAULT_ANALYSIS = ON
+Info: Analyzing Slow 1200mV 85C Model
+Info: Can't run Report Timing Closure Recommendations. The current device family is not supported.
+Critical Warning (332148): Timing requirements not met
+Info (332146): Worst-case setup slack is -46.624
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):   -46.624            -660.090 pacman_top:inst|vga_controller:vga_inst|h_count[7] 
+    Info (332119):   -44.763            -552.979 master_reset 
+    Info (332119):   -12.077            -170.375 pacman_top:inst|clock_divider:clkdiv_inst|game_clk 
+    Info (332119):    -4.924            -106.147 pacman_top:inst|clock_divider:clkdiv_inst|pixel_clk 
+    Info (332119):    -0.810              -0.810 clk 
+Info (332146): Worst-case hold slack is 0.629
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     0.629               0.000 pacman_top:inst|clock_divider:clkdiv_inst|pixel_clk 
+    Info (332119):     0.638               0.000 clk 
+    Info (332119):     0.647               0.000 pacman_top:inst|vga_controller:vga_inst|h_count[7] 
+    Info (332119):     0.716               0.000 pacman_top:inst|clock_divider:clkdiv_inst|game_clk 
+    Info (332119):     2.527               0.000 master_reset 
+Info (332146): Worst-case recovery slack is -5.038
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):    -5.038             -91.668 pacman_top:inst|clock_divider:clkdiv_inst|game_clk 
+    Info (332119):    -2.480             -62.399 pacman_top:inst|clock_divider:clkdiv_inst|pixel_clk 
+Info (332146): Worst-case removal slack is 1.815
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     1.815               0.000 pacman_top:inst|clock_divider:clkdiv_inst|pixel_clk 
+    Info (332119):     3.313               0.000 pacman_top:inst|clock_divider:clkdiv_inst|game_clk 
+Info (332146): Worst-case minimum pulse width slack is -22.163
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):   -22.163          -18737.631 pacman_top:inst|vga_controller:vga_inst|h_count[7] 
+    Info (332119):    -3.000              -4.403 clk 
+    Info (332119):    -3.000              -3.000 master_reset 
+    Info (332119):    -1.403             -65.941 pacman_top:inst|clock_divider:clkdiv_inst|pixel_clk 
+    Info (332119):    -1.403             -28.060 pacman_top:inst|clock_divider:clkdiv_inst|game_clk 
+Info: Analyzing Slow 1200mV 0C Model
+Info (334003): Started post-fitting delay annotation
+Info (334004): Delay annotation completed successfully
+Info (332097): The following timing edges are non-unate.  The Timing Analyzer will assume pos-unate behavior for these edges in the clock network.
+    Info (332098): Cell: inst|vga_inst|LessThan6~0  from: datad  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|StageOut[41]~186  from: datad  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|StageOut[42]~185  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|StageOut[43]~184  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|StageOut[44]~183  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|StageOut[51]~187  from: datac  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|StageOut[61]~188  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|StageOut[71]~189  from: datad  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|StageOut[81]~190  from: datac  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|StageOut[91]~160  from: datad  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|StageOut[92]~159  from: datad  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|StageOut[93]~158  from: datac  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|StageOut[94]~157  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|StageOut[97]~156  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_2~2  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_2~4  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_2~6  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_3~2  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_3~2  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_3~4  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_3~4  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_3~4  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_3~6  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_3~6  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_3~6  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_3~8  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_3~8  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_3~8  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_4~10  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_4~10  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_4~10  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_4~2  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_4~2  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_4~4  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_4~4  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_4~4  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_4~6  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_4~6  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_4~6  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_4~8  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_4~8  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_4~8  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_5~10  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_5~10  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_5~10  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_5~12  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_5~12  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_5~12  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_5~2  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_5~2  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_5~4  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_5~4  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_5~4  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_5~6  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_5~6  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_5~6  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_5~8  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_5~8  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_5~8  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_6~10  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_6~10  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_6~10  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_6~12  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_6~12  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_6~12  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_6~14  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_6~14  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_6~14  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_6~2  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_6~2  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_6~4  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_6~4  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_6~4  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_6~6  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_6~6  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_6~6  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_6~8  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_6~8  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_6~8  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_7~10  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_7~10  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_7~10  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_7~12  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_7~12  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_7~12  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_7~14  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_7~14  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_7~14  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_7~16  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_7~16  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_7~16  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_7~2  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_7~2  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_7~4  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_7~4  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_7~4  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_7~6  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_7~6  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_7~6  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_7~8  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_7~8  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_7~8  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_8~10  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_8~10  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_8~10  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_8~12  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_8~12  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_8~12  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_8~14  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_8~14  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_8~14  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_8~16  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_8~16  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_8~16  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_8~18  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_8~18  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_8~18  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_8~2  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_8~2  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_8~4  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_8~4  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_8~4  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_8~6  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_8~6  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_8~6  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_8~8  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_8~8  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_8~8  from: datab  to: combout
+Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in the Timing Analyzer to see clock uncertainties.
+Critical Warning (332148): Timing requirements not met
+Info (332146): Worst-case setup slack is -43.348
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):   -43.348            -610.022 pacman_top:inst|vga_controller:vga_inst|h_count[7] 
+    Info (332119):   -41.531            -514.074 master_reset 
+    Info (332119):   -10.986            -154.747 pacman_top:inst|clock_divider:clkdiv_inst|game_clk 
+    Info (332119):    -4.527             -93.476 pacman_top:inst|clock_divider:clkdiv_inst|pixel_clk 
+    Info (332119):    -0.596              -0.596 clk 
+Info (332146): Worst-case hold slack is 0.284
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     0.284               0.000 pacman_top:inst|vga_controller:vga_inst|h_count[7] 
+    Info (332119):     0.473               0.000 clk 
+    Info (332119):     0.538               0.000 pacman_top:inst|clock_divider:clkdiv_inst|pixel_clk 
+    Info (332119):     0.664               0.000 pacman_top:inst|clock_divider:clkdiv_inst|game_clk 
+    Info (332119):     2.296               0.000 master_reset 
+Info (332146): Worst-case recovery slack is -4.489
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):    -4.489             -81.562 pacman_top:inst|clock_divider:clkdiv_inst|game_clk 
+    Info (332119):    -2.190             -54.851 pacman_top:inst|clock_divider:clkdiv_inst|pixel_clk 
+Info (332146): Worst-case removal slack is 1.796
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     1.796               0.000 pacman_top:inst|clock_divider:clkdiv_inst|pixel_clk 
+    Info (332119):     3.098               0.000 pacman_top:inst|clock_divider:clkdiv_inst|game_clk 
+Info (332146): Worst-case minimum pulse width slack is -20.192
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):   -20.192          -16873.297 pacman_top:inst|vga_controller:vga_inst|h_count[7] 
+    Info (332119):    -3.000              -4.403 clk 
+    Info (332119):    -3.000              -3.000 master_reset 
+    Info (332119):    -1.403             -65.941 pacman_top:inst|clock_divider:clkdiv_inst|pixel_clk 
+    Info (332119):    -1.403             -28.060 pacman_top:inst|clock_divider:clkdiv_inst|game_clk 
+Info: Analyzing Fast 1200mV 0C Model
+Info (332097): The following timing edges are non-unate.  The Timing Analyzer will assume pos-unate behavior for these edges in the clock network.
+    Info (332098): Cell: inst|vga_inst|LessThan6~0  from: datad  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|StageOut[41]~186  from: datad  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|StageOut[42]~185  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|StageOut[43]~184  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|StageOut[44]~183  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|StageOut[51]~187  from: datac  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|StageOut[61]~188  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|StageOut[71]~189  from: datad  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|StageOut[81]~190  from: datac  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|StageOut[91]~160  from: datad  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|StageOut[92]~159  from: datad  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|StageOut[93]~158  from: datac  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|StageOut[94]~157  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|StageOut[97]~156  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_2~2  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_2~4  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_2~6  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_3~2  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_3~2  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_3~4  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_3~4  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_3~4  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_3~6  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_3~6  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_3~6  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_3~8  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_3~8  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_3~8  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_4~10  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_4~10  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_4~10  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_4~2  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_4~2  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_4~4  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_4~4  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_4~4  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_4~6  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_4~6  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_4~6  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_4~8  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_4~8  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_4~8  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_5~10  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_5~10  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_5~10  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_5~12  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_5~12  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_5~12  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_5~2  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_5~2  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_5~4  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_5~4  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_5~4  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_5~6  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_5~6  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_5~6  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_5~8  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_5~8  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_5~8  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_6~10  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_6~10  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_6~10  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_6~12  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_6~12  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_6~12  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_6~14  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_6~14  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_6~14  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_6~2  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_6~2  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_6~4  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_6~4  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_6~4  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_6~6  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_6~6  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_6~6  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_6~8  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_6~8  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_6~8  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_7~10  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_7~10  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_7~10  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_7~12  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_7~12  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_7~12  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_7~14  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_7~14  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_7~14  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_7~16  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_7~16  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_7~16  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_7~2  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_7~2  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_7~4  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_7~4  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_7~4  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_7~6  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_7~6  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_7~6  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_7~8  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_7~8  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_7~8  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_8~10  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_8~10  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_8~10  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_8~12  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_8~12  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_8~12  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_8~14  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_8~14  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_8~14  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_8~16  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_8~16  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_8~16  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_8~18  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_8~18  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_8~18  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_8~2  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_8~2  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_8~4  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_8~4  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_8~4  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_8~6  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_8~6  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_8~6  from: datab  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_8~8  from: cin  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_8~8  from: dataa  to: combout
+    Info (332098): Cell: inst|vga_inst|Mod0|auto_generated|divider|divider|op_8~8  from: datab  to: combout
+Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in the Timing Analyzer to see clock uncertainties.
+Critical Warning (332148): Timing requirements not met
+Info (332146): Worst-case setup slack is -20.188
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):   -20.188            -275.565 pacman_top:inst|vga_controller:vga_inst|h_count[7] 
+    Info (332119):   -19.526            -237.248 master_reset 
+    Info (332119):    -5.520             -79.305 pacman_top:inst|clock_divider:clkdiv_inst|game_clk 
+    Info (332119):    -1.662             -20.537 pacman_top:inst|clock_divider:clkdiv_inst|pixel_clk 
+    Info (332119):    -0.292              -0.292 clk 
+Info (332146): Worst-case hold slack is 0.248
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     0.248               0.000 pacman_top:inst|clock_divider:clkdiv_inst|pixel_clk 
+    Info (332119):     0.280               0.000 pacman_top:inst|clock_divider:clkdiv_inst|game_clk 
+    Info (332119):     0.494               0.000 clk 
+    Info (332119):     0.507               0.000 pacman_top:inst|vga_controller:vga_inst|h_count[7] 
+    Info (332119):     0.833               0.000 master_reset 
+Info (332146): Worst-case recovery slack is -2.406
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):    -2.406             -43.185 pacman_top:inst|clock_divider:clkdiv_inst|game_clk 
+    Info (332119):    -1.242             -30.761 pacman_top:inst|clock_divider:clkdiv_inst|pixel_clk 
+Info (332146): Worst-case removal slack is 0.507
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     0.507               0.000 pacman_top:inst|clock_divider:clkdiv_inst|pixel_clk 
+    Info (332119):     1.341               0.000 pacman_top:inst|clock_divider:clkdiv_inst|game_clk 
+Info (332146): Worst-case minimum pulse width slack is -8.807
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):    -8.807           -6931.846 pacman_top:inst|vga_controller:vga_inst|h_count[7] 
+    Info (332119):    -3.000              -8.254 master_reset 
+    Info (332119):    -3.000              -4.373 clk 
+    Info (332119):    -1.000             -47.000 pacman_top:inst|clock_divider:clkdiv_inst|pixel_clk 
+    Info (332119):    -1.000             -20.000 pacman_top:inst|clock_divider:clkdiv_inst|game_clk 
+Info (332102): Design is not fully constrained for setup requirements
+Info (332102): Design is not fully constrained for hold requirements
+Info: Quartus Prime Timing Analyzer was successful. 0 errors, 6 warnings
+    Info: Peak virtual memory: 4831 megabytes
+    Info: Processing ended: Wed Apr 23 23:46:19 2025
+    Info: Elapsed time: 00:00:04
+    Info: Total CPU time (on all processors): 00:00:04
+
+

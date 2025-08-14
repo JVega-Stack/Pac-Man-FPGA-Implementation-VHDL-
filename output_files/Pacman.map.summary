@@ -1,0 +1,16 @@
+Analysis & Synthesis Status : Successful - Wed Apr 23 23:45:54 2025
+Quartus Prime Version : 18.1.0 Build 625 09/12/2018 SJ Lite Edition
+Revision Name : Pacman
+Top-level Entity Name : Pacman
+Family : MAX 10
+Total logic elements : 1,013
+    Total combinational functions : 1,013
+    Dedicated logic registers : 68
+Total registers : 68
+Total pins : 20
+Total virtual pins : 0
+Total memory bits : 0
+Embedded Multiplier 9-bit elements : 0
+Total PLLs : 0
+UFM blocks : 0
+ADC blocks : 0

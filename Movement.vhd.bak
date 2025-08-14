@@ -1,0 +1,39 @@
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+use IEEE.NUMERIC_STD.ALL;
+
+entity movement_controller is
+    Port (
+        clk_game : in std_logic;
+        reset    : in std_logic;
+        direction : in std_logic_vector(1 downto 0); -- 00=UP, 01=DOWN, 10=LEFT, 11=RIGHT
+        pacman_x : out integer range 0 to 31;
+        pacman_y : out integer range 0 to 23
+    );
+end movement_controller;
+
+architecture Behavioral of movement_controller is
+    signal x : integer range 0 to 31 := 5;
+    signal y : integer range 0 to 23 := 5;
+begin
+
+    process(clk_game, reset)
+    begin
+        if reset = '1' then
+            x <= 5;
+            y <= 5;
+        elsif rising_edge(clk_game) then
+            case direction is
+                when "00" => if y > 0 then y <= y - 1; end if;
+                when "01" => if y < 23 then y <= y + 1; end if;
+                when "10" => if x > 0 then x <= x - 1; end if;
+                when "11" => if x < 31 then x <= x + 1; end if;
+                when others => null;
+            end case;
+        end if;
+    end process;
+
+    pacman_x <= x;
+    pacman_y <= y;
+
+end Behavioral;

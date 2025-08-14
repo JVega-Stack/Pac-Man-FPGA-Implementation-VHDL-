@@ -1,0 +1,35 @@
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+use IEEE.NUMERIC_STD.ALL;
+
+entity pacman_sprite_rom is
+    Port (
+        row    : in integer range 0 to 7;
+        column : in integer range 0 to 7;
+        pixel  : out std_logic
+    );
+end pacman_sprite_rom;
+
+architecture Behavioral of pacman_sprite_rom is
+    type sprite_array is array (0 to 7) of std_logic_vector(7 downto 0);
+    constant sprite_data : sprite_array := (
+        "00111100",  -- row 0
+        "01111110",  -- row 1
+        "11111111",  -- row 2
+        "11111111",  -- row 3
+        "11111111",  -- row 4
+        "11111111",  -- row 5
+        "01111110",  -- row 6
+        "00111100"   -- row 7
+    );
+begin
+    process(row, column)
+    begin
+        if row >= 0 and row <= 7 and column >= 0 and column <= 7 then
+            pixel <= sprite_data(row)(7 - column);  -- MSB is leftmost
+        else
+            pixel <= '0';
+        end if;
+    end process;
+end Behavioral;
+
